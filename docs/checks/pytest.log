@@ -1,0 +1,76 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-8.3.4, pluggy-1.7.0 -- C:\Users\Administrator\.venvs\hf-bgm\Scripts\python.exe
+metadata: {'Python': '3.11.9', 'Platform': 'Windows-10-10.0.26300-SP0', 'Packages': {'pytest': '8.3.4', 'pluggy': '1.7.0'}, 'Plugins': {'asyncio': '1.5.0', 'cov': '6.0.0', 'html': '4.2.0', 'metadata': '3.1.1', 'playwright': '0.10.0', 'anyio': '4.15.1', 'hydra-core': '1.3.2', 'typeguard': '4.5.2'}}
+rootdir: E:\AI接单\Clawhunt\delivery\work\2006
+configfile: pyproject.toml
+testpaths: tests
+plugins: asyncio-1.5.0, cov-6.0.0, html-4.2.0, metadata-3.1.1, playwright-0.10.0, anyio-4.15.1, hydra-core-1.3.2, typeguard-4.5.2
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 58 items
+
+tests/test_api_http.py::test_api_create_returns_201 PASSED               [  1%]
+tests/test_api_http.py::test_api_self_company_403 PASSED                 [  3%]
+tests/test_api_http.py::test_api_target_not_accepting_409 PASSED         [  5%]
+tests/test_api_http.py::test_api_duplicate_412 PASSED                    [  6%]
+tests/test_api_http.py::test_api_contact_info_422 PASSED                 [  8%]
+tests/test_api_http.py::test_api_email_422 PASSED                        [ 10%]
+tests/test_api_http.py::test_api_accept_then_converted PASSED            [ 12%]
+tests/test_api_http.py::test_api_list_and_decline PASSED                 [ 13%]
+tests/test_api_http.py::test_api_missing_token_401 PASSED                [ 15%]
+tests/test_api_http.py::test_api_member_token_cannot_use_staff_api PASSED [ 17%]
+tests/test_contact_guard.py::test_contact_info_detected[\u8bf7\u6253 13800138000 \u627e\u6211] PASSED [ 18%]
+tests/test_contact_guard.py::test_contact_info_detected[\u7535\u8bdd13800138000] PASSED [ 20%]
+tests/test_contact_guard.py::test_contact_info_detected[\u624b\u673a\uff1a138-0013-8000] PASSED [ 22%]
+tests/test_contact_guard.py::test_contact_info_detected[\u624b\u673a 138 0013 8000] PASSED [ 24%]
+tests/test_contact_guard.py::test_contact_info_detected[+8613800138000 \u53ef\u52a0] PASSED [ 25%]
+tests/test_contact_guard.py::test_contact_info_detected[0086 13800138000] PASSED [ 27%]
+tests/test_contact_guard.py::test_contact_info_detected[\uff11\uff13\uff18\uff10\uff10\uff11\uff13\uff18\uff10\uff10\uff10] PASSED [ 29%]
+tests/test_contact_guard.py::test_contact_info_detected[\u8054\u7cfb buyer.demo@example.com] PASSED [ 31%]
+tests/test_contact_guard.py::test_contact_info_detected[\u90ae\u7bb1 buyer.demo+tag@mail.example.com] PASSED [ 32%]
+tests/test_contact_guard.py::test_contact_info_detected[buyer_demo%tag@sub.example.com.cn] PASSED [ 34%]
+tests/test_contact_guard.py::test_contact_info_detected[\u5fae\u4fe1\uff1ademo_helper01] PASSED [ 36%]
+tests/test_contact_guard.py::test_contact_info_detected[wxid_demohelper01] PASSED [ 37%]
+tests/test_contact_guard.py::test_contact_info_detected[vx\uff1ademohelper02] PASSED [ 39%]
+tests/test_contact_guard.py::test_plain_business_text_not_flagged[] PASSED [ 41%]
+tests/test_contact_guard.py::test_plain_business_text_not_flagged[\u6211\u4eec\u60f3\u4e86\u89e3\u8d35\u53f8\u7684\u4ed3\u50a8\u8d44\u6e90\uff0c\u65b9\u4fbf\u65f6\u56de\u590d\u3002] PASSED [ 43%]
+tests/test_contact_guard.py::test_plain_business_text_not_flagged[\u9884\u7b97\u533a\u95f4 3000-5000 \u5143\uff0cQ3 \u524d\u843d\u5730] PASSED [ 44%]
+tests/test_contact_guard.py::test_plain_business_text_not_flagged[\u56e2\u961f\u89c4\u6a21 20 \u4eba\uff0c\u5e74\u8425\u6536 800 \u4e07\u5143] PASSED [ 46%]
+tests/test_contact_guard.py::test_plain_business_text_not_flagged[2026 \u5e74 12 \u6708 3 \u65e5\u53ef\u9762\u8c08] PASSED [ 48%]
+tests/test_contact_guard.py::test_plain_business_text_not_flagged[\u8ba2\u5355\u53f7 20261203001 \u5df2\u63d0\u4ea4] PASSED [ 50%]
+tests/test_contact_guard.py::test_plain_business_text_not_flagged[\u8054\u7cfb\u4eba\uff1a\u5f20\u7ecf\u7406\uff08\u865a\u6784\uff09] PASSED [ 51%]
+tests/test_contact_guard.py::test_plain_business_text_not_flagged[\u9700\u8981 A \u7c7b\u4ed3\u50a8\u4e0e B \u7c7b\u5e72\u7ebf\u8fd0\u8f93] PASSED [ 53%]
+tests/test_contact_guard.py::test_plain_business_text_not_flagged[\u90ae\u7bb1\u662f mail.example.com \u8fd9\u4e2a\u57df\u540d\u4e0b\u7684\u516c\u5171\u90ae\u7bb1] PASSED [ 55%]
+tests/test_contact_guard.py::test_hits_carry_kind_and_span PASSED        [ 56%]
+tests/test_contact_guard.py::test_message_boundary_at_200_chars PASSED   [ 58%]
+tests/test_create_connect_request.py::test_create_success_emits_event_and_notifies_manager PASSED [ 60%]
+tests/test_create_connect_request.py::test_self_company_item_rejected PASSED [ 62%]
+tests/test_create_connect_request.py::test_target_not_accepting_rejected PASSED [ 63%]
+tests/test_create_connect_request.py::test_duplicate_open_request_rejected PASSED [ 65%]
+tests/test_create_connect_request.py::test_duplicate_allowed_after_previous_request_declined PASSED [ 67%]
+tests/test_create_connect_request.py::test_partial_unique_index_blocks_second_open_row PASSED [ 68%]
+tests/test_create_connect_request.py::test_message_with_contact_info_rejected_422[\u8bf7\u6253 13800138000] PASSED [ 70%]
+tests/test_create_connect_request.py::test_message_with_contact_info_rejected_422[\u8054\u7cfb buyer.demo@example.com] PASSED [ 72%]
+tests/test_create_connect_request.py::test_message_with_contact_info_rejected_422[\u90ae\u7bb1 buyer.demo+tag@mail.example.com] PASSED [ 74%]
+tests/test_create_connect_request.py::test_message_with_contact_info_rejected_422[\u5fae\u4fe1\uff1ademo_helper01] PASSED [ 75%]
+tests/test_create_connect_request.py::test_message_too_long_rejected_422 PASSED [ 77%]
+tests/test_create_connect_request.py::test_message_exactly_200_chars_accepted PASSED [ 79%]
+tests/test_create_connect_request.py::test_unverified_member_rejected PASSED [ 81%]
+tests/test_create_connect_request.py::test_unlisted_target_rejected PASSED [ 82%]
+tests/test_create_connect_request.py::test_unknown_target_rejected PASSED [ 84%]
+tests/test_create_connect_request.py::test_daily_limit_allows_ten_then_rejects_eleventh PASSED [ 86%]
+tests/test_create_connect_request.py::test_daily_limit_counts_previous_day_rows PASSED [ 87%]
+tests/test_create_connect_request.py::test_other_org_contact_cannot_see_target PASSED [ 89%]
+tests/test_staff_accept_decline.py::test_accept_creates_member_initiated_opportunity PASSED [ 91%]
+tests/test_staff_accept_decline.py::test_accept_twice_rejected PASSED    [ 93%]
+tests/test_staff_accept_decline.py::test_decline_requires_reason PASSED  [ 94%]
+tests/test_staff_accept_decline.py::test_decline_sets_status_and_reason PASSED [ 96%]
+tests/test_staff_accept_decline.py::test_staff_cannot_touch_other_org_request PASSED [ 98%]
+tests/test_staff_accept_decline.py::test_list_filters_by_status PASSED   [100%]
+
+============================== warnings summary ===============================
+tests/test_api_http.py::test_api_create_returns_201
+  C:\Users\Administrator\.venvs\hf-bgm\Lib\site-packages\starlette\testclient.py:40: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================== 58 passed, 1 warning in 74.49s (0:01:14) ===================

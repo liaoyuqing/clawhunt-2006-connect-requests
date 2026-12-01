@@ -1,0 +1,6 @@
+[AC1] POST /api/mp/connect-requests target_item_id=自家条目 -> 403 {'error': {'code': 'connect_request.self_company_forbidden', 'message': '不能对自己企业的条目发起对接请求', 'details': {'target_item_id': '69a41014-a26d-4f86-8f8a-8371c9d5beea', 'company_id': 'aaaaaaa1-0000-4000-8000-000000000001'}}}
+[AC2] POST /api/mp/connect-requests target_item_id=暂停对接条目 -> 409 {'error': {'code': 'connect_request.target_not_accepting', 'message': '目标暂不接受对接', 'details': {'target_item_id': '05f70c46-d048-41ad-aa2e-51833198e7b6'}}}
+[AC2-DUP] 首条 -> 201；重复 -> 412 {'error': {'code': 'connect_request.duplicate_open_request', 'message': '该条目已有一条未结束的对接请求', 'details': {'target_item_id': 'daa9048a-2071-46c5-b969-78318c6b0462'}}}
+[AC3] 手机号 -> 422 {'error': {'code': 'connect_request.contact_info_detected', 'message': '留言中不得出现手机号、邮箱或微信号', 'details': {'detected': ['phone']}}}；邮箱 -> 422 {'error': {'code': 'connect_request.contact_info_detected', 'message': '留言中不得出现手机号、邮箱或微信号', 'details': {'detected': ['email']}}}
+[AC4] POST /api/sd/connect-requests/765d41da-87e5-416a-9656-5e7a53c1eb79/accept -> 200 status=converted origin=member_initiated opportunity.connect_request_id=765d41da-87e5-416a-9656-5e7a53c1eb79
+[AC-EXTRA] GET /api/sd/connect-requests -> 200，字段扫描结果 无

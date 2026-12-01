@@ -1,0 +1,6 @@
+AC1|HTTP 403 + error.code=connect_request.self_company_forbidden|HTTP 403 + error.code=connect_request.self_company_forbidden|docs/checks/ac-states.log
+AC2|目标暂停对接: HTTP 409 + error.code=connect_request.target_not_accepting；重复未结束请求: HTTP 412 + error.code=connect_request.duplicate_open_request|目标暂停对接: HTTP 409 + error.code=connect_request.target_not_accepting|docs/checks/ac-states.log
+AC2-DUP|HTTP 412 + error.code=connect_request.duplicate_open_request|首条 HTTP 201；重复 HTTP 412 + error.code=connect_request.duplicate_open_request|docs/checks/ac-states.log
+AC3|手机号与邮箱两种留言均 HTTP 422 + error.code=connect_request.contact_info_detected|手机号: HTTP 422 + error.code=connect_request.contact_info_detected + detected=['phone']；邮箱: HTTP 422 + error.code=connect_request.contact_info_detected + detected=['email']|docs/checks/ac-states.log
+AC4|HTTP 200 + request.status=converted + opportunity.origin=member_initiated|HTTP 200 + request.status=converted + opportunity.origin=member_initiated|docs/checks/ac-states.log
+AC-EXTRA|员工列表响应体不含 phone/email/contact/wechat 字段|命中字段=无|docs/checks/ac-states.log

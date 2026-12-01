@@ -1,0 +1,16 @@
+实例版本: 16.16
+pgvector 版本: 0.8.7
+
+=== step 1: alembic upgrade head ===
+upgrade 后表清单: ['access_token', 'alembic_version', 'connect_request', 'connect_target_item', 'domain_event_log', 'member_company', 'member_contact', 'opportunity', 'staff_notification', 'staff_user']
+connect_request 存在: True
+
+=== step 2: alembic downgrade base ===
+downgrade 后表清单: ['alembic_version']
+connect_request 已删除: True
+
+=== step 3: alembic upgrade head (再次) ===
+再次 upgrade 后表清单: ['access_token', 'alembic_version', 'connect_request', 'connect_target_item', 'domain_event_log', 'member_company', 'member_contact', 'opportunity', 'staff_notification', 'staff_user']
+connect_request 存在: True
+
+迁移升降级验证完成
