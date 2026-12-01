@@ -8,5 +8,7 @@ build/
 dist/
 
 # 本机运行痕迹，不进仓库
+clean/
+
 session-id.txt
 

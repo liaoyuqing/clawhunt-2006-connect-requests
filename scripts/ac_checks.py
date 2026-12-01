@@ -115,21 +115,13 @@ def main() -> int:
     )
 
     # AC2a：目标暂不接受对接时被拒绝
-    response = client.post(
+    paused = client.post(
         "/api/mp/connect-requests",
         json={"target_item_id": str(seed.paused_item.id), "message": "想对接"},
         headers=buyer,
     )
-    body = response.json()
-    code = body.get("error", {}).get("code")
-    record(
-        "AC2",
-        "目标暂停对接: HTTP 409 + error.code=connect_request.target_not_accepting；"
-        "重复未结束请求: HTTP 412 + error.code=connect_request.duplicate_open_request",
-        f"目标暂停对接: HTTP {response.status_code} + error.code={code}",
-        "docs/checks/ac-states.log",
-        f"POST /api/mp/connect-requests target_item_id=暂停对接条目 -> {response.status_code} {body}",
-    )
+    paused_body = paused.json()
+    paused_code = paused_body.get("error", {}).get("code")
 
     # AC2b：重复的未结束请求被拒绝
     first = client.post(
@@ -142,14 +134,21 @@ def main() -> int:
         json={"target_item_id": str(seed.open_item.id), "message": "第二条对接申请"},
         headers=buyer,
     )
-    body = second.json()
-    code = body.get("error", {}).get("code")
+    dup_body = second.json()
+    dup_code = dup_body.get("error", {}).get("code")
     record(
-        "AC2-DUP",
-        "HTTP 412 + error.code=connect_request.duplicate_open_request",
-        f"首条 HTTP {first.status_code}；重复 HTTP {second.status_code} + error.code={code}",
+        "AC2",
+        "目标暂不接受对接: HTTP 409 + error.code=connect_request.target_not_accepting；"
+        "重复未结束请求: HTTP 412 + error.code=connect_request.duplicate_open_request",
+        (
+            f"目标暂不接受对接: HTTP {paused.status_code} + error.code={paused_code}；"
+            f"重复未结束请求: 首条 HTTP {first.status_code}、重复 HTTP {second.status_code} + error.code={dup_code}"
+        ),
         "docs/checks/ac-states.log",
-        f"首条 -> {first.status_code}；重复 -> {second.status_code} {body}",
+        (
+            f"目标暂停对接条目 -> {paused.status_code} {paused_body}；"
+            f"首条 -> {first.status_code}；重复 -> {second.status_code} {dup_body}"
+        ),
     )
 
     # AC3：留言含手机号或邮箱格式的虚构字符串时返回 422
